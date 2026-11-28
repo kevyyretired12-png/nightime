@@ -30,7 +30,6 @@ public final class Modules {
     public static final Module OPTIMIZERS = reg(new Module("optimizers", "Optimizers", "PvP", "Aggressive FPS preset. Every change is undone when you switch it off.", true)
             .add(Setting.bool("Min Particles", true))
             .add(Setting.bool("No Clouds", true))
-            .add(Setting.bool("Fast Graphics", true))
             .add(Setting.bool("No Smooth Lighting", true))
             .add(Setting.bool("No Entity Shadows", true))
             .add(Setting.bool("No Biome Blend", true))

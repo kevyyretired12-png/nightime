@@ -1,10 +1,8 @@
 package dev.nightime;
 
 import net.minecraft.client.CloudStatus;
-import net.minecraft.client.GraphicsStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.OptionInstance;
-import net.minecraft.client.ParticleStatus;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,6 +24,13 @@ public final class Optimizer {
         opt.set(value);
     }
 
+    /** Sets an enum-valued option by constant name, so we don't depend on where the enum class lives. */
+    private static <E extends Enum<E>> void setEnum(OptionInstance<E> opt, String name) {
+        for (E c : opt.get().getDeclaringClass().getEnumConstants()) {
+            if (c.name().equals(name)) { set(opt, c); return; }
+        }
+    }
+
     public static void tick(Minecraft mc) {
         Module m = Modules.OPTIMIZERS;
         String sig = m.signature();
@@ -38,9 +43,8 @@ public final class Optimizer {
         if (!m.enabled) return;
 
         var o = mc.options;
-        if (m.get("Min Particles").b()) set(o.particles(), ParticleStatus.MINIMAL);
+        if (m.get("Min Particles").b()) setEnum(o.particles(), "MINIMAL");
         if (m.get("No Clouds").b()) set(o.cloudStatus(), CloudStatus.OFF);
-        if (m.get("Fast Graphics").b()) set(o.graphicsMode(), GraphicsStatus.FAST);
         if (m.get("No Smooth Lighting").b()) set(o.ambientOcclusion(), false);
         if (m.get("No Entity Shadows").b()) set(o.entityShadows(), false);
         if (m.get("No Biome Blend").b()) set(o.biomeBlendRadius(), 0);

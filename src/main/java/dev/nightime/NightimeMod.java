@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -27,8 +27,8 @@ public class NightimeMod implements ClientModInitializer {
         Modules.load();
 
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("nightime", "main"));
-        menuKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.nightime.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, cat));
-        zoomKey = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.nightime.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, cat));
+        menuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.nightime.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, cat));
+        zoomKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.nightime.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, cat));
 
         Hud.register();
         ClientTickEvents.END_CLIENT_TICK.register(NightimeMod::tick);
