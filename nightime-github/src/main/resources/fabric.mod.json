@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "nightime",
+  "version": "${version}",
+  "name": "Nightime",
+  "description": "A PvP utility client mod: crosshair, damage tint, crossbow and shield tweaks, optimizers, auto deafen, zoom and HUD widgets. Press Right Shift for the menu.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.nightime.NightimeMod"] },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
